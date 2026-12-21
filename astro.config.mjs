@@ -5,7 +5,7 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
 import pagefind from "astro-pagefind";
-import robotsTxt from "astro-robots-txt";
+import { writeFile } from "node:fs/promises";
 import { SITE_URL } from "./src/site.config.mjs";
 
 // https://astro.build/config
@@ -13,7 +13,24 @@ export default defineConfig({
   output: "server",
   adapter: cloudflare(),
   site: SITE_URL || undefined,
-  integrations: [mdx(), sitemap(), pagefind(), robotsTxt()],
+  integrations: [
+    mdx(),
+    sitemap(),
+    pagefind(),
+    {
+      name: "site-robots",
+      hooks: {
+        "astro:build:done": async ({ dir }) => {
+          if (!SITE_URL) return;
+          const sitemapUrl = new URL("/sitemap-index.xml", SITE_URL);
+          await writeFile(
+            new URL("robots.txt", dir),
+            `User-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`,
+          );
+        },
+      },
+    },
+  ],
   fonts: [
     {
       provider: fontProviders.fontsource(),

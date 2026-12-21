@@ -22,29 +22,25 @@
     "check": "pnpm run lint:secrets && pnpm run lint && pnpm run format:check && pnpm run check:project-rules"
   },
   "dependencies": {
-    "@astrojs/mdx": "^5.0.4",
-    "@astrojs/rss": "^4.0.18",
-    "@astrojs/sitemap": "^3.7.2",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource/noto-sans-jp": "^5.2.9",
     "@pagefind/default-ui": "1.5.2",
-    "astro": "^6.1.10",
-    "astro-og-canvas": "^0.11.1",
-    "astro-pagefind": "^1.8.6",
-    "astro-robots-txt": "^1.0.0",
+    "astro": "^7.5.2",
+    "astro-og-canvas": "^0.13.3",
+    "astro-pagefind": "^2.0.1",
     "pagefind": "^1.5.2",
-    "sharp": "^0.34.3"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@astrojs/cloudflare": "^13.2.2",
+    "@astrojs/cloudflare": "^14.0.0",
     "@j178/prek": "^0.3.11",
     "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
-    "canvaskit-wasm": "^0.41.1",
-    "deterministic-object-hash": "^2.0.2",
-    "entities": "^8.0.0",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "secretlint": "13.1.0",
-    "wrangler": "^4.86.0"
+    "wrangler": "^4.176.0"
   },
   "engines": {
     "node": ">=24.0.0"

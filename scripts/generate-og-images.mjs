@@ -1,28 +1,8 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { basename, extname, join } from "node:path";
 
-const patchedOgCanvasDir = ".astro/astro-og-canvas";
-await mkdir(patchedOgCanvasDir, { recursive: true });
+import { generateOpenGraphImage } from "astro-og-canvas";
 
-for (const file of await readdir("node_modules/astro-og-canvas/dist")) {
-  if (!file.endsWith(".js")) continue;
-
-  const source = await readFile(
-    `node_modules/astro-og-canvas/dist/${file}`,
-    "utf-8",
-  );
-  const patched = source
-    .replaceAll("'./assetLoaders'", "'./assetLoaders.js'")
-    .replaceAll("'./cache'", "'./cache.js'")
-    .replaceAll("'./queue'", "'./queue.js'")
-    .replaceAll("'./shorthash'", "'./shorthash.js'")
-    .replaceAll("'./routing'", "'./routing.js'")
-    .replaceAll("'./generateOpenGraphImage'", "'./generateOpenGraphImage.js'");
-  await writeFile(`${patchedOgCanvasDir}/${file}`, patched);
-}
-
-const { generateOpenGraphImage } =
-  await import("../.astro/astro-og-canvas/generateOpenGraphImage.js");
 const siteConfig = await import("../src/site.config.mjs");
 const outputDir = "public/og";
 
