@@ -7,20 +7,27 @@ repo = "local"
 [[repos.hooks]]
 id = "project-rules"
 name = "project safety rules"
-entry = "npm run check:project-rules"
+entry = "pnpm run check:project-rules"
 language = "system"
 pass_filenames = false
 
 [[repos.hooks]]
-id = "biome"
-name = "biome check"
-entry = "npm exec -- biome check ."
+id = "oxlint"
+name = "Oxlint"
+entry = "pnpm run lint"
+language = "system"
+pass_filenames = false
+
+[[repos.hooks]]
+id = "oxfmt"
+name = "Oxfmt"
+entry = "pnpm run format:check"
 language = "system"
 pass_filenames = false
 
 [[repos.hooks]]
 id = "secretlint"
 name = "secretlint"
-entry = "npm exec -- secretlint"
+entry = "pnpm exec secretlint"
 language = "system"
 pass_filenames = true

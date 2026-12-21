@@ -25,7 +25,7 @@ Cloudflare の公開URL、deploy、Web Analytics はこのスキルでは扱わ�
 4. 参考URL、参考画像、またはデザインの方向性をもとに `DESIGN.md` を作成する。
 5. 作りたいページやセクションを決める。
 6. その内容に合わせて `src/site.config.mjs` とマークアップを調整する。
-7. `npm run lint` と `npm run build` で確認する。
+7. `pnpm run lint` と `pnpm run build` で確認する。
 
 ## 最初に聞くこと
 
@@ -157,16 +157,16 @@ export const CLOUDFLARE_WEB_ANALYTICS_TOKEN = "...";
 変更後は必ず実行する。
 
 ```bash
-npm run lint
-npm run build
+pnpm run lint
+pnpm run build
 ```
 
 整形エラーだけなら次を実行する。
 
 ```bash
-npm run lint:fix
-npm run lint
-npm run build
+pnpm run lint:fix
+pnpm run lint
+pnpm run build
 ```
 
 ### Step 8: 完了報告する
@@ -183,8 +183,8 @@ npm run build
 - ナビゲーションを調整
 
 確認:
-- npm run lint 成功
-- npm run build 成功
+- pnpm run lint 成功
+- pnpm run build 成功
 
 次は公開する段階で、SITE_URL と Cloudflare Web Analytics を設定します。
 ```

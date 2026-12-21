@@ -1,10 +1,7 @@
 {
   "name": "libe-hp",
-  "type": "module",
   "version": "0.0.1",
-  "engines": {
-    "node": ">=24.0.0"
-  },
+  "type": "module",
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "setup:project": "node scripts/setup.mjs",
@@ -13,20 +10,23 @@
     "build": "node scripts/generate-og-images.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "npm run lint:biome && npm run lint:secrets",
-    "lint:biome": "biome check .",
-    "lint:fix": "biome check --write .",
-    "format": "biome format --write .",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "format": "oxfmt --write .",
     "lint:secrets": "secretlint \"**/*\"",
     "hooks:install": "prek install --install-hooks",
     "hooks:run": "prek run --all-files",
-    "check:project-rules": "node scripts/check-project-rules.mjs"
+    "check:project-rules": "node scripts/check-project-rules.mjs",
+    "secretlint": "pnpm run lint:secrets",
+    "format:check": "oxfmt --check .",
+    "check": "pnpm run lint:secrets && pnpm run lint && pnpm run format:check && pnpm run check:project-rules"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.4",
     "@astrojs/rss": "^4.0.18",
     "@astrojs/sitemap": "^3.7.2",
     "@fontsource/noto-sans-jp": "^5.2.9",
+    "@pagefind/default-ui": "1.5.2",
     "astro": "^6.1.10",
     "astro-og-canvas": "^0.11.1",
     "astro-pagefind": "^1.8.6",
@@ -36,11 +36,18 @@
   },
   "devDependencies": {
     "@astrojs/cloudflare": "^13.2.2",
-    "@biomejs/biome": "^2.4.13",
     "@j178/prek": "^0.3.11",
-    "@secretlint/secretlint-rule-preset-recommend": "^12.3.1",
-    "secretlint": "^12.3.1",
+    "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
+    "canvaskit-wasm": "^0.41.1",
+    "deterministic-object-hash": "^2.0.2",
+    "entities": "^8.0.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "secretlint": "13.1.0",
     "wrangler": "^4.86.0"
   },
-  "packageManager": "npm@11.13.0"
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "pnpm@12.21.0"
 }

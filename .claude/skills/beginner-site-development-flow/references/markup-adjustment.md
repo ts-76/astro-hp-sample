@@ -47,12 +47,12 @@
 マークアップ調整後は必ず実行する。
 
 ```bash
-npm run lint
-npm run build
+pnpm run lint
+pnpm run build
 ```
 
 セットアップや hook を変更した場合だけ、追加で実行する。
 
 ```bash
-npm run hooks:run
+pnpm run hooks:run
 ```

@@ -16,7 +16,7 @@ Claude Code を使っている場合は、次のように依頼してくださ�
 セットアップして
 ```
 
-Claude が `npm run setup` を実行して、libe-hp の npm パッケージ、Git hook、安全チェックを準備します。
+Claude が `pnpm run setup` を実行して、libe-hp の npm パッケージ、Git hook、安全チェックを準備します。
 
 PC 全体に入れる mise、Node.js、Git、GitHub CLI は、このプロジェクトではなく `global-tools-setup` で準備します。
 
@@ -25,7 +25,7 @@ PC 全体に入れる mise、Node.js、Git、GitHub CLI は、このプロジェ
 必要なもの:
 
 - Node.js 24 LTS 以上
-- npm
+- pnpm 12.21.0
 - Git
 
 まだ準備できていない場合は、先にワークスペース直下の `global-tools-setup` を実行してください。
@@ -33,10 +33,10 @@ PC 全体に入れる mise、Node.js、Git、GitHub CLI は、このプロジェ
 libe-hp のプロジェクトを準備する場合:
 
 ```sh
-npm run setup
+pnpm run setup
 ```
 
-`npm run setup` は、libe-hp のディレクトリ内だけを準備します。
+`pnpm run setup` は、libe-hp のディレクトリ内だけを準備します。
 
 - npm パッケージをインストールします
 - Git hook をインストールします
@@ -46,13 +46,13 @@ npm run setup
 うまく動かないときは、次のコマンドで不足しているものを確認できます。
 
 ```sh
-npm run doctor
+pnpm run doctor
 ```
 
 セットアップが終わったら、次のコマンドでサイトを起動できます。
 
 ```sh
-npm run dev
+pnpm run dev
 ```
 
 表示された `localhost` のURLをブラウザで開くと、サイトを確認できます。
@@ -71,26 +71,26 @@ Claude Code を使っている場合は、次のように依頼できます。
 
 ## よく使うコマンド
 
-| コマンド | 内容 |
-| :-- | :-- |
-| `npm run setup` | libe-hp の npm パッケージ、Git hook、安全チェックを準備する |
-| `npm run doctor` | このプロジェクトを動かす準備ができているか確認する |
-| `npm run dev` | 開発用サーバーを起動する |
-| `npm run build` | 公開前のビルド確認をする |
-| `npm run lint` | コードと秘密情報の混入を確認する |
-| `npm run lint:fix` | 自動修正できる問題を直す |
-| `npm run hooks:install` | `prek` の Git hook を入れる |
-| `npm run hooks:run` | Git hook のチェックを全ファイルに実行する |
+| コマンド                 | 内容                                                        |
+| :----------------------- | :---------------------------------------------------------- |
+| `pnpm run setup`         | libe-hp の npm パッケージ、Git hook、安全チェックを準備する |
+| `pnpm run doctor`        | このプロジェクトを動かす準備ができているか確認する          |
+| `pnpm run dev`           | 開発用サーバーを起動する                                    |
+| `pnpm run build`         | 公開前のビルド確認をする                                    |
+| `pnpm run lint`          | コードと秘密情報の混入を確認する                            |
+| `pnpm run lint:fix`      | 自動修正できる問題を直す                                    |
+| `pnpm run hooks:install` | `prek` の Git hook を入れる                                 |
+| `pnpm run hooks:run`     | Git hook のチェックを全ファイルに実行する                   |
 
 ## 自動チェック
 
 このプロジェクトでは `prek` を使って、コミット前に次のチェックを自動実行します。
 
 - プロジェクト固有の安全チェック
-- Biome によるコードチェック
+- Oxlint と Oxfmt によるコードチェック
 - secretlint による秘密情報チェック
 
-通常は `npm run setup` を一度実行すれば、コミット前チェックも自動で入ります。
+通常は `pnpm run setup` を一度実行すれば、コミット前チェックも自動で入ります。
 
 `setup` や `doctor` は Node.js で書いているため、macOS、Windows、Linux で同じコマンドを使えます。
 
@@ -126,14 +126,14 @@ Cloudflare には、無料でも使えるサイト防御があります。
 
 Cloudflare で公開する前に、次を確認してください。
 
-| 確認すること | 場所 | 目的 |
-| :-- | :-- | :-- |
-| DNS の Proxy status を `Proxied` にする | Cloudflare 管理画面 → DNS | Cloudflare の防御を通すため |
-| SSL/TLS を `Full (strict)` にする | Cloudflare 管理画面 → SSL/TLS | 通信を安全にするため |
-| WAF Free Managed Ruleset を有効にする | Cloudflare 管理画面 → Security → WAF | よくある攻撃を防ぐため |
-| 不要なアクセスを WAF Custom Rules で止める | Cloudflare 管理画面 → Security → WAF | WordPress 狙いなどの不要なアクセスを止めるため |
-| Bot Fight Mode は必要に応じて有効にする | Cloudflare 管理画面 → Security → Bots | 単純な bot アクセスを減らすため |
-| `preview_urls: false` を確認する | `wrangler.jsonc` | 確認用URLが外部に出たままにならないようにするため |
+| 確認すること                               | 場所                                  | 目的                                              |
+| :----------------------------------------- | :------------------------------------ | :------------------------------------------------ |
+| DNS の Proxy status を `Proxied` にする    | Cloudflare 管理画面 → DNS             | Cloudflare の防御を通すため                       |
+| SSL/TLS を `Full (strict)` にする          | Cloudflare 管理画面 → SSL/TLS         | 通信を安全にするため                              |
+| WAF Free Managed Ruleset を有効にする      | Cloudflare 管理画面 → Security → WAF  | よくある攻撃を防ぐため                            |
+| 不要なアクセスを WAF Custom Rules で止める | Cloudflare 管理画面 → Security → WAF  | WordPress 狙いなどの不要なアクセスを止めるため    |
+| Bot Fight Mode は必要に応じて有効にする    | Cloudflare 管理画面 → Security → Bots | 単純な bot アクセスを減らすため                   |
+| `preview_urls: false` を確認する           | `wrangler.jsonc`                      | 確認用URLが外部に出たままにならないようにするため |
 
 ### 初心者向けのおすすめ設定
 
@@ -185,3 +185,9 @@ Claude Code 用に、次の設定を含めています。
 - `.claude/skills/hp-safe-development/SKILL.md`: HP制作時の安全ルール
 
 Claude に作業を頼む場合は、専門的な手順を細かく指示しなくても、まず「セットアップして」「トップページを直して」のように依頼できます。
+
+## 開発時のチェック
+
+pnpm 12.21.0 で `pnpm install --frozen-lockfile` を実行します。依存パッケージの新しいバージョンは公開から3日後に採用でき、インストール時のスクリプトは無効です。
+
+`pnpm run check` でまとめて検査します。個別に実行する場合は `pnpm run lint:secrets`（Secretlint）、`pnpm run lint`（Oxlint）、`pnpm run format:check`（Oxfmt）を使います。`pnpm run format` で整形できます。

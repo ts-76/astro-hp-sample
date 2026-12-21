@@ -1,6 +1,5 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { dirname, join } from "node:path";
 import process from "node:process";
 
 const isWindows = process.platform === "win32";
@@ -23,13 +22,6 @@ const wingetCommand = isWindows ? "winget.exe" : "winget";
 const requiredNode = [24, 0, 0];
 const requiredNodeText = "24";
 const checks = [];
-const npmCliPath = join(
-  dirname(process.execPath),
-  "node_modules",
-  "npm",
-  "bin",
-  "npm-cli.js",
-);
 
 function versionAtLeast(current, required) {
   for (let index = 0; index < required.length; index += 1) {
@@ -51,12 +43,11 @@ function run(command, args) {
   });
 }
 
-function runNpm(args) {
-  if (isWindows && existsSync(npmCliPath)) {
-    return run(process.execPath, [npmCliPath, ...args]);
-  }
-
-  return run("npm", args);
+function runPnpm(args) {
+  const cli = process.env.npm_execpath;
+  return cli?.endsWith(".cjs") || cli?.endsWith(".js")
+    ? run(process.execPath, [cli, ...args])
+    : run("pnpm", args);
 }
 
 function pass(name, detail = "") {
@@ -75,7 +66,7 @@ function commandVersion(name, command, args) {
   const result = run(command, args);
 
   if (result.error || result.status !== 0) {
-    fail(name, "Not found. Install it, then run npm run doctor again.");
+    fail(name, "Not found. Install it, then run pnpm run doctor again.");
     return;
   }
 
@@ -125,11 +116,11 @@ if (versionAtLeast(currentNode, requiredNode)) {
   );
 }
 
-const npmVersion = runNpm(["--version"]);
-if (npmVersion.error || npmVersion.status !== 0) {
-  fail("npm", "Not found. Install Node.js, then run npm run doctor again.");
+const pnpmVersion = runPnpm(["--version"]);
+if (pnpmVersion.error || pnpmVersion.status !== 0) {
+  fail("pnpm", "Not found. Install Node.js, then run pnpm run doctor again.");
 } else {
-  pass("npm", npmVersion.stdout.trim() || npmVersion.stderr.trim());
+  pass("pnpm", pnpmVersion.stdout.trim() || pnpmVersion.stderr.trim());
 }
 if (isMac) {
   commandVersionFromCandidates("Homebrew", brewCandidates, ["--version"]);
@@ -173,18 +164,18 @@ if (!ghAuth || ghAuth.error || ghAuth.status !== 0) {
 fileExists("package.json", "package.json");
 fileExists("mise config", "mise.toml");
 fileExists("Astro config", "astro.config.mjs");
-fileExists("Biome config", "biome.json");
+fileExists("Oxlint config", ".oxlintrc.json");
 fileExists("secretlint config", ".secretlintrc.json");
 fileExists("prek config", "prek.toml");
 fileExists("Claude rules", "CLAUDE.md");
 
-const requiredBins = ["astro", "biome", "prek", "secretlint"];
+const requiredBins = ["astro", "oxlint", "oxfmt", "prek", "secretlint"];
 const binExt = isWindows ? ".cmd" : "";
 
 if (!existsSync("node_modules")) {
-  warn("npm packages", "node_modules is missing. Run npm run setup.");
+  warn("pnpm packages", "node_modules is missing. Run pnpm run setup.");
 } else {
-  pass("npm packages", "node_modules exists.");
+  pass("pnpm packages", "node_modules exists.");
 }
 
 for (const bin of requiredBins) {
@@ -192,11 +183,11 @@ for (const bin of requiredBins) {
   if (existsSync(path)) {
     pass(`${bin} command`, path);
   } else {
-    warn(`${bin} command`, `${path} is missing. Run npm install.`);
+    warn(`${bin} command`, `${path} is missing. Run pnpm install.`);
   }
 }
 
-const projectRules = runNpm(["run", "check:project-rules"]);
+const projectRules = runPnpm(["run", "check:project-rules"]);
 if (projectRules.status === 0) {
   pass("Project safety rules", "passed");
 } else {
@@ -230,7 +221,7 @@ if (failures.length > 0) {
 
 if (warnings.length > 0) {
   console.warn(
-    "Doctor finished with warnings. Run npm run setup if commands are missing.",
+    "Doctor finished with warnings. Run pnpm run setup if commands are missing.",
   );
   process.exit(0);
 }

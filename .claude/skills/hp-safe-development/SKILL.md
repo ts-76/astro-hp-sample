@@ -18,5 +18,5 @@ HP制作やページ修正をするときに使うスキルです。
 
 ## 作業後
 
-- `npm run lint` を実行する。
-- セットアップやhookを変更した場合は `npm run hooks:run` も実行する。
+- `pnpm run lint` を実行する。
+- セットアップやhookを変更した場合は `pnpm run hooks:run` も実行する。

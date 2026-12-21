@@ -22,7 +22,7 @@ description: "Astro + Cloudflare Workers サイトの公開・deploy 段階で�
 2. Cloudflare Web Analytics token を設定する。
 3. 生成HTMLに計測 script が入ることを確認する。
 4. Cloudflare Workers の設定で危険な preview URL を有効にしない。
-5. `npm run lint` と `npm run build` を成功させる。
+5. `pnpm run lint` と `pnpm run build` を成功させる。
 6. 必要なら commit / push する。
 
 ## このスキルで聞くこと
@@ -131,16 +131,16 @@ Cloudflare 側で自動挿入を有効にしている場合は、二重計測に
 必ず実行する。
 
 ```bash
-npm run lint
-npm run build
+pnpm run lint
+pnpm run build
 ```
 
 整形エラーだけなら次を実行する。
 
 ```bash
-npm run lint:fix
-npm run lint
-npm run build
+pnpm run lint:fix
+pnpm run lint
+pnpm run build
 ```
 
 生成HTML確認:
@@ -163,8 +163,8 @@ rg "cloudflareinsights|data-cf-beacon|<token-prefix>" dist/client
 - Cloudflare Web Analytics token を設定
 
 確認:
-- npm run lint 成功
-- npm run build 成功
+- pnpm run lint 成功
+- pnpm run build 成功
 - 生成HTMLに Cloudflare Web Analytics script が入っていることを確認済み
 
 注意:

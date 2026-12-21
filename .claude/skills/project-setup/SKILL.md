@@ -10,12 +10,12 @@ description: "このプロジェクトの初期セットアップを行う。ユ
 ## 手順
 
 1. プロジェクト直下で作業していることを確認する。
-2. まず `npm run doctor` を実行して、足りないものを確認する。
-3. Node.js や npm が使えない場合は、ワークスペース直下の `global-tools-setup` を先に実行するよう案内する。
-4. libe-hp の npm パッケージ、Git hook、安全チェックを整えるために `npm run setup` を実行する。
+2. まず `pnpm run doctor` を実行して、足りないものを確認する。
+3. Node.js や pnpm が使えない場合は、ワークスペース直下の `global-tools-setup` を先に実行するよう案内する。
+4. libe-hp の npm パッケージ、Git hook、安全チェックを整えるために `pnpm run setup` を実行する。
 5. インストール直後にコマンドが見つからない場合は、新しいターミナルを開き直して再実行するよう伝える。
 6. Node.js のバージョンエラーが出たら、`global-tools-setup` で Node.js 24 LTS を準備するよう短く伝える。
-7. セットアップ後、`npm run dev` で起動できることを案内する。
+7. セットアップ後、`pnpm run dev` で起動できることを案内する。
 
 ## 注意
 

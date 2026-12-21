@@ -27,7 +27,7 @@ if (shouldRemind) {
       hookSpecificOutput: {
         hookEventName: "PostToolUse",
         additionalContext:
-          "After changing project files, run npm run lint before finishing. If setup-related files changed, also run npm run hooks:run.",
+          "After changing project files, run pnpm run lint before finishing. If setup-related files changed, also run pnpm run hooks:run.",
       },
     })}\n`,
   );

@@ -1,0 +1,11 @@
+{
+  "plugins": ["typescript"],
+  "ignorePatterns": [
+    "node_modules/**",
+    "dist/**",
+    ".wrangler/**",
+    ".astro/**",
+    ".claude/**",
+    "skills-lock.json"
+  ]
+}

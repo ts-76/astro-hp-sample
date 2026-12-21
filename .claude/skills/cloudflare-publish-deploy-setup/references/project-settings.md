@@ -41,16 +41,16 @@ These are content/development settings. Handle them in `beginner-site-developmen
 Run after editing settings:
 
 ```bash
-npm run lint
-npm run build
+pnpm run lint
+pnpm run build
 ```
 
 If formatting fails:
 
 ```bash
-npm run lint:fix
-npm run lint
-npm run build
+pnpm run lint:fix
+pnpm run lint
+pnpm run build
 ```
 
 Confirm generated HTML includes the analytics beacon:

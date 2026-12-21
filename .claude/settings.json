@@ -1,21 +1,21 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npm run doctor)",
-      "Bash(npm run lint)",
-      "Bash(npm run lint:biome)",
-      "Bash(npm run lint:secrets)",
-      "Bash(npm run check:project-rules)",
-      "Bash(npm run hooks:run)",
-      "Bash(npm run build)",
-      "Bash(npx prek run --all-files)",
-      "Bash(npx prek validate-config prek.toml)",
-      "Bash(npm install)",
-      "Bash(npm install:*)",
-      "Bash(npm run setup)",
-      "Bash(npm run dev)",
-      "Bash(npm run preview)",
-      "Bash(npm run hooks:install)",
+      "Bash(pnpm run doctor)",
+      "Bash(pnpm run lint)",
+      "Bash(pnpm run format:check)",
+      "Bash(pnpm run lint:secrets)",
+      "Bash(pnpm run check:project-rules)",
+      "Bash(pnpm run hooks:run)",
+      "Bash(pnpm run build)",
+      "Bash(pnpm exec prek run --all-files)",
+      "Bash(pnpm exec prek validate-config prek.toml)",
+      "Bash(pnpm install)",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm run setup)",
+      "Bash(pnpm run dev)",
+      "Bash(pnpm run preview)",
+      "Bash(pnpm run hooks:install)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
       "Bash(git push:*)"
@@ -35,7 +35,9 @@
       "Bash(rm -rf)",
       "Bash(rm -rf:*)",
       "Bash(npm publish)",
-      "Bash(npm publish:*)"
+      "Bash(npm publish:*)",
+      "Bash(pnpm publish)",
+      "Bash(pnpm publish:*)"
     ]
   },
   "hooks": {

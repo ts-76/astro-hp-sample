@@ -36,7 +36,7 @@ if (/(\.env($|\.|\/)|\.pem$|\.key$|id_rsa$|id_ed25519$)/i.test(filePath)) {
 
 if (
   toolName === "Bash" &&
-  /\b(git\s+reset\s+--hard|git\s+checkout\s+--|rm\s+-rf|wrangler\s+deploy|npm\s+publish)\b/.test(
+  /\b(git\s+reset\s+--hard|git\s+checkout\s+--|rm\s+-rf|wrangler\s+deploy|p?npm\s+publish)\b/.test(
     command,
   )
 ) {

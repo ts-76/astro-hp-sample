@@ -21,9 +21,8 @@ for (const file of await readdir("node_modules/astro-og-canvas/dist")) {
   await writeFile(`${patchedOgCanvasDir}/${file}`, patched);
 }
 
-const { generateOpenGraphImage } = await import(
-  "../.astro/astro-og-canvas/generateOpenGraphImage.js"
-);
+const { generateOpenGraphImage } =
+  await import("../.astro/astro-og-canvas/generateOpenGraphImage.js");
 const siteConfig = await import("../src/site.config.mjs");
 const outputDir = "public/og";
 

@@ -12,13 +12,13 @@
 
 ## 事前に必要なもの
 
-| 必要なもの | 用途 | ない場合 |
-| :-- | :-- | :-- |
-| GitHub アカウント | ソースコードを保存する | 先に GitHub アカウントを作成する |
-| Cloudflare アカウント | サイトを公開する | 先に Cloudflare アカウントを作成する |
-| Git | コードを取得・保存する | Git をインストールする |
-| Node.js | サイトを手元で動かす | Node.js 24 LTS 以上をインストールする |
-| ターミナル | コマンドを実行する | macOS はターミナル、Windows は PowerShell などを使う |
+| 必要なもの            | 用途                   | ない場合                                             |
+| :-------------------- | :--------------------- | :--------------------------------------------------- |
+| GitHub アカウント     | ソースコードを保存する | 先に GitHub アカウントを作成する                     |
+| Cloudflare アカウント | サイトを公開する       | 先に Cloudflare アカウントを作成する                 |
+| Git                   | コードを取得・保存する | Git をインストールする                               |
+| Node.js               | サイトを手元で動かす   | Node.js 24 LTS 以上をインストールする                |
+| ターミナル            | コマンドを実行する     | macOS はターミナル、Windows は PowerShell などを使う |
 
 > 不安な場合は、最初に講師・サポート担当に確認してください。
 
@@ -108,7 +108,7 @@ Cloudflare のアカウント作成が必要です。
 ```jsonc
 {
   "workers_dev": true,
-  "preview_urls": false
+  "preview_urls": false,
 }
 ```
 
@@ -196,9 +196,9 @@ Get-Location
 4. ブラウザで確認しながら調整する
 
 ```sh
-npm run setup
-npm run doctor
-npm run dev
+pnpm run setup
+pnpm run doctor
+pnpm run dev
 ```
 
 表示された `localhost` の URL をブラウザで開きます。
@@ -221,9 +221,9 @@ npm run dev
 
 ### 確認すること
 
-- `npm run setup` が成功する
-- `npm run doctor` が成功する
-- `npm run dev` でローカル URL が表示される
+- `pnpm run setup` が成功する
+- `pnpm run doctor` が成功する
+- `pnpm run dev` でローカル URL が表示される
 - ブラウザでサイトが見える
 
 ### つまずきポイント
@@ -249,12 +249,12 @@ npm -v
 
 表示されない場合は、Node.js のインストールがうまくできていない可能性があります。
 
-#### `npm run setup` が失敗する
+#### `pnpm run setup` が失敗する
 
 まず次を実行します。
 
 ```sh
-npm run doctor
+pnpm run doctor
 ```
 
 表示されたエラーを講師に見せてください。
@@ -263,7 +263,7 @@ npm run doctor
 
 次を確認してください。
 
-- `npm run dev` を実行したターミナルを閉じていないか
+- `pnpm run dev` を実行したターミナルを閉じていないか
 - 表示された URL をそのままコピーしているか
 - 別のアプリが同じポートを使っていないか
 
@@ -288,8 +288,8 @@ git diff
 問題がなければ、公開前の確認をします。
 
 ```sh
-npm run lint
-npm run build
+pnpm run lint
+pnpm run build
 ```
 
 成功したらコミットします。
@@ -302,8 +302,8 @@ git push origin main
 
 ### 確認すること
 
-- `npm run lint` が成功する
-- `npm run build` が成功する
+- `pnpm run lint` が成功する
+- `pnpm run build` が成功する
 - `git status` で変更内容を確認している
 - `git push` が成功する
 - GitHub に変更が反映されている
@@ -332,18 +332,18 @@ GitHub では、パスワードではなく認証設定が必要になること�
 
 ハンズオンでは、詰まったら講師に相談してください。
 
-#### `npm run lint` が失敗する
+#### `pnpm run lint` が失敗する
 
 自動修正できる場合があります。
 
 ```sh
-npm run lint:fix
-npm run lint
+pnpm run lint:fix
+pnpm run lint
 ```
 
 それでも直らない場合は、エラー内容を講師に見せてください。
 
-#### `npm run build` が失敗する
+#### `pnpm run build` が失敗する
 
 公開前に直す必要があります。
 エラーの最後のほうに原因が出ることが多いです。
@@ -384,15 +384,15 @@ npm run lint
 ### 開発
 
 - [ ] `git clone` した
-- [ ] `npm run setup` を実行した
-- [ ] `npm run doctor` を実行した
-- [ ] `npm run dev` でサイトを確認した
+- [ ] `pnpm run setup` を実行した
+- [ ] `pnpm run doctor` を実行した
+- [ ] `pnpm run dev` でサイトを確認した
 
 ### 保存・反映
 
 - [ ] `git status` で変更を確認した
-- [ ] `npm run lint` を実行した
-- [ ] `npm run build` を実行した
+- [ ] `pnpm run lint` を実行した
+- [ ] `pnpm run build` を実行した
 - [ ] `git commit` した
 - [ ] `git push` した
 - [ ] 公開サイトに反映されたことを確認した
